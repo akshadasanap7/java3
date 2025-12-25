@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Array Operations</title>
+    <title>Password Toggler</title>
     <style>
         body {
             font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #c3ecff, #fbe2ff);
+            background: linear-gradient(135deg, #f2b6ef, #fcd9fa);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -14,136 +14,70 @@
         }
 
         .container {
-            background: #ffffff;
-            padding: 30px;
-            width: 380px;
-            border-radius: 15px;
+            background: #fff;
+            padding: 50px;
+            border-radius: 40px;
+            width: 320px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.2);
         }
 
         h2 {
             text-align: center;
-            color: #4a0c63;
-            margin-bottom: 20px;
+            margin-bottom: 30px;
+            color: #610e5b;
         }
 
-        input {
+        .password-box {
+            position: relative;
+        }
+
+        .password-box input {
             width: 100%;
             padding: 10px;
-            margin: 8px 0;
             border-radius: 6px;
             border: 1px solid #ccc;
-            font-size: 15px;
+            font-size: 16px;
         }
 
-        button {
-            width: 100%;
-            padding: 10px;
-            margin-top: 10px;
-            background: #6a0dad;
-            color: #fff;
-            border: none;
-            border-radius: 6px;
-            font-size: 15px;
+        .password-box span {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
             cursor: pointer;
+            font-size: 18px;
+            color: #2d0337;
         }
 
-        button:hover {
-            background: #4e087c;
-        }
-
-        .output {
-            margin-top: 15px;
-            padding: 10px;
-            background: #f3f3f3;
-            border-radius: 6px;
-            font-weight: bold;
-            color: #333;
-            min-height: 40px;
+        .password-box span:hover {
+            color: #000;
         }
     </style>
 </head>
 <body>
 
 <div class="container">
-    <h2>Array Programs</h2>
+    <h2>Password Toggle</h2>
 
-    <input type="text" id="arrayInput" placeholder="Enter numbers (e.g. 10,20,30)">
-    <input type="number" id="searchValue" placeholder="Search value (for Linear Search)">
-
-    <button onclick="linearSearch()">Linear Search</button>
-    <button onclick="findSmallest()">Find Smallest</button>
-    <button onclick="findLargest()">Find Largest</button>
-    <button onclick="findSum()">Find Sum</button>
-
-    <div class="output" id="result">Result will appear here</div>
+    <div class="password-box">
+        <input type="password" id="password" placeholder="Enter password">
+        <span id="toggle" onclick="togglePassword()">😇</span>
+    </div>
 </div>
 
 <script>
-    function getArray() {
-        const input = document.getElementById("arrayInput").value;
-        const arr = input.split(",").map(Number);
-        console.log("Array:", arr);
-        return arr;
+function togglePassword() {
+    const password = document.getElementById("password");
+    const toggleIcon = document.getElementById("toggle");
+
+    if (password.type === "password") {
+        password.type = "text";
+        toggleIcon.textContent = "☺️";
+    } else {
+        password.type = "password";
+        toggleIcon.textContent = "👀";
     }
-
-    function linearSearch() {
-        const arr = getArray();
-        const value = Number(document.getElementById("searchValue").value);
-        console.log("Searching for:", value);
-
-        for (let i = 0; i < arr.length; i++) {
-            if (arr[i] === value) {
-                console.log(`Element found at index ${i}`);
-                document.getElementById("result").innerText =
-                    `Element found at index ${i}`;
-                return;
-            }
-        }
-
-        console.log("Element not found");
-        document.getElementById("result").innerText =
-            "Element not found";
-    }
-
-    function findSmallest() {
-        const arr = getArray();
-        let min = arr[0];
-
-        for (let i = 1; i < arr.length; i++) {
-            if (arr[i] < min) min = arr[i];
-        }
-
-        console.log("Smallest number:", min);
-        document.getElementById("result").innerText =
-            `Smallest number: ${min}`;
-    }
-
-    function findLargest() {
-        const arr = getArray();
-        let max = arr[0];
-
-        for (let i = 1; i < arr.length; i++) {
-            if (arr[i] > max) max = arr[i];
-        }
-
-        console.log("Largest number:", max);
-        document.getElementById("result").innerText =
-            `Largest number: ${max}`;
-    }
-
-    function findSum() {
-        const arr = getArray();
-        let sum = 0;
-
-        for (let i = 0; i < arr.length; i++) {
-            sum += arr[i];
-        }
-
-        console.log("Sum of array:", sum);
-        document.getElementById("result").innerText =
-            `Sum of array: ${sum}`;
-    }
+}
 </script>
 </body>
 </html>
